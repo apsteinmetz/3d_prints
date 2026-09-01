@@ -1,5 +1,7 @@
 # CF to IDE Adapter Bay
 
+![CF to IDE 5.25" caddy](cf_ide_caddy_startech_5_25.png)
+
 3D-printable PC bay caddies / front bezels for CompactFlash-to-IDE adapter cards, modeled in OpenSCAD.
 
 ## Files

@@ -27,7 +27,11 @@ How it holds the board:
 
 To remove the board, spring the four fingers outward.
 
+### `gotek_3_5/bezel_extender.scad`
+Simple bezel extender for a Gotek 3.5" floppy emulator: a 4-inch-wide L-shaped shelf-and-face part (horizontal base plus vertical front face) used to fill the gap between a Gotek unit and the drive bay opening. Not part of the CF-to-IDE adapter family, but included here as a related bay-fitting accessory.
+
 ## Other files
 
 - `Video_Bracket_HDMI_Pass-through.stl` — HDMI pass-through video bracket.
 - `cf_ide_caddy_startech_5_25.png` / `.stl` — rendered image and exported mesh for the 5.25" StarTech caddy.
+- `gotek_3_5/bezel_extender.stl` — exported mesh for the Gotek bezel extender.

@@ -28,7 +28,7 @@ How it holds the board:
 To remove the board, spring the four fingers outward.
 
 ### `gotek_3_5/bezel_extender.scad`
-Simple bezel extender for a Gotek 3.5" floppy emulator: a 4-inch-wide L-shaped shelf-and-face part (horizontal base plus vertical front face) used to fill the gap between a Gotek unit and the drive bay opening. Not part of the CF-to-IDE adapter family, but included here as a related bay-fitting accessory.
+Simple bezel extender for a Gotek 3.5" floppy emulator: a 4-inch-wide L-shaped shelf-and-face part (horizontal base plus vertical front face) used to fill the gap between a Gotek unit and the drive bay opening. Not part of the CF-to-IDE adapter family, but included here as a related bay-fitting accessory. Hot glue to GOTEK.
 
 ## Other files
 

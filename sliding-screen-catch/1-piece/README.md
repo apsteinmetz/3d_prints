@@ -3,14 +3,14 @@
 _Last updated 2026-11-03. Derived from the 2-piece design in `../2-piece/`._
 
 One printed part: the plate screws to the frame above, and the leg is a cantilever spring.
-To release the screen, push the foot **forward (away from the plate, −Y) about 5 mm**.
+To release the screen, push the foot **forward (away from the plate, −Y) about 3 mm**.
 Designed for **PLA**.
 
 | Feature | Size |
 |---|---|
 | Overall height (foot bottom to frame face) | 57 mm (same as 2-piece) to the bottom of the foot block; 64.8 mm including the foot extension |
 | Plate | 30 × 30 × 5.05 mm, one countersunk #8 wood screw at the centre, head flush in the underside |
-| Leg | 5 wide (X) × 46.95 mm long, flush with the front edge; **tapers from 3.5 mm thick at the root to 2.0 mm at the foot** (Y, flex direction) |
+| Leg | 5 wide (X) × 46.95 mm long, flush with the front edge; **tapers from 4.9 mm thick at the root to 2.8 mm at the foot** (Y, flex direction) |
 | Leg root | 3 mm fillet on the back face (the side that is stretched when you push the foot) |
 | Foot | 5 wide × 14 long × 5 thick, sticks out 12 mm in front of the leg (same as 2-piece); 0.8 mm chamfer on the outside edges |
 | Foot extension | Below the foot, 7.8 mm deep: back edge straight down, front a 45° bevel starting under the front-top chamfer, down to a 2 mm long bottom (`foot_ext_bot`, same as 2-piece) |
@@ -20,14 +20,15 @@ Designed for **PLA**.
 PLA is stiff and brittle: it yields at about 2–3 % strain, and anything that flexes often should
 stay under about **1 %**. The leg is sized for that:
 
-| Leg | Root strain at 5 mm | Push force |
+| Leg | Root strain at 3 mm | Push force |
 |---|---|---|
 | 5 × 5 straight (original 2-piece leg) | ~1.7 % | — |
 | 3.5 straight (first 1-piece draft) | 1.2 % | 8.5 N |
-| **3.5 → 2.0 taper (current)** | **0.8 %** | **5.7 N** (about 0.6 kg) |
+| 3.5 → 2.0 taper (previous, designed for 5 mm) | 0.5 % at 3 mm | 3.4 N |
+| **4.9 → 2.8 taper (current)** | **0.67 %** | **9.4 N** (about 1 kg) |
 
 Tapering the leg spreads the bending along its length instead of concentrating it at the root,
-so the same 5 mm of travel needs less strain. The 3 mm root fillet removes the sharp inside
+so the same travel needs less strain. The 3 mm root fillet removes the sharp inside
 corner where a crack would start.
 
 `catch1_common.scad` computes the root strain and push force by integrating over the tapered
@@ -46,7 +47,7 @@ and the foot sticks out in front of the leg, so there is room for a screwdriver 
 - `catch1_common.scad` — all dimensions (`// guess` marks values not taken from the 2-piece design).
 - `catch_1piece.scad` — the part; renders in print orientation (`catch_1piece_print()`),
   `catch_1piece()` is in installed coordinates.
-- `catch_1piece_flexed.scad` — preview only: rest position vs. leg pushed 5 mm.
+- `catch_1piece_flexed.scad` — preview only: rest position vs. leg pushed 3 mm.
 - `stl/catch_1piece.stl` — print file (already in print orientation).
 - `render/` — preview images (generated, not in git; re-render from `catch_1piece_flexed.scad`).
 
@@ -62,8 +63,8 @@ Slicer settings for the spring: **100 % infill or enough walls to make the leg s
 
 ## To do
 
-- [ ] Test print; check push force and that 5 mm travel actually clears the screen
-- [ ] Tune `leg_t` / `leg_t_tip` (3.5 → 2.0 mm guess) for stiffness
+- [ ] Test print; check push force and that 3 mm travel actually clears the screen
+- [ ] Tune `leg_t` / `leg_t_tip` (4.9 → 2.8 mm guess) for stiffness
 - [ ] Consider a stop that keeps the leg from being pushed too far (not modelled)
 
 ## Export

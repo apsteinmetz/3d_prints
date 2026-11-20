@@ -6,7 +6,7 @@ CAD project for a catch for a sliding screen, modeled in OpenSCAD. The repo root
 - `2-piece/` — a mounting plate screwed to the frame above, and a catch that slides into it toolless
   from either end. Its leg is the same tapered cantilever spring as the 1-piece.
 - `1-piece/` — a single part screwed to the frame, with a tapered flexible leg; push the foot
-  forward ~5 mm to release. Designed for PLA.
+  forward ~3 mm to release. Designed for PLA.
 
 This work started in a Claude desktop Project. `README.md` is the overview; current status and
 print/assembly notes are in each variant's `README.md`. Each variant has its own parameter file;
@@ -63,7 +63,7 @@ the variants share no code, so change both when a shared dimension changes.
 - `catch_1piece.scad` — the part: plate with countersink from below, tapered leg, root fillet,
   chamfered foot. Renders in print orientation (`catch_1piece_print()`, +X face on the bed);
   `catch_1piece()` is in installed coordinates. → `stl/catch_1piece.stl`.
-- `catch_1piece_flexed.scad` — preview only: rest vs. leg pushed `release_flex` (5 mm).
+- `catch_1piece_flexed.scad` — preview only: rest vs. leg pushed `release_flex` (3 mm).
 - `render/` — preview images, git-ignored.
 
 ## Design decisions (settled with the user)
@@ -71,7 +71,7 @@ the variants share no code, so change both when a shared dimension changes.
 Shared by both variants:
 
 - Overall height is **57 mm**, foot bottom to frame face (`total_h`).
-- Tapered cantilever spring leg with root fillet; push the foot forward (-Y) ~5 mm to release.
+- Tapered cantilever spring leg with root fillet; push the foot forward (-Y) ~3 mm to release (stiffened from 5 mm, 2026-11-20).
   **PLA**: keep root strain ≤ 1 %. The two variants' leg/foot code is duplicated, so change both.
 - Leg flush with the plate front edge (-Y). Foot 5 wide × 5 thick, projecting forward (away from
   the plate) 12 mm in front of the leg; foot length = 12 + the leg thickness under it.
@@ -86,9 +86,8 @@ Shared by both variants:
 - Mount thickness is **derived** (`mount_t = dt_h + dt_clear + csk_depth + screw_meat`);
   the leg length absorbs the rest so the total stays 57 mm. Never hard-code `mount_t` or `leg_h`.
 - Leg is a cantilever spring, same design as the 1-piece (decided 2026-11-05): 5 mm wide, tapers
-  3.0 → 1.6 mm (thinner than the 1-piece's 3.5 → 2.0 because the leg is shorter; that taper
-  would be 1.06 % strain), 3 mm root fillet, foot chamfered 0.8 mm; currently 0.9 % strain,
-  5.3 N push force. Print material is PLA.
+  4.2 → 2.2 mm (thinner than the 1-piece's 4.9 → 2.8 because the leg is shorter), 3 mm root
+  fillet, foot chamfered 0.8 mm; currently 0.73 % strain, 8.7 N push force. Print material is PLA.
 - Mount 1 mm thinner than originally (`screw_meat` 3 → 2, 2026-11-05); total height stays 57 mm.
 - Detent bumps `det_h` = 0.7 mm (0.5 did not quite click into the dimples on the test print).
 - Attachment: sliding dovetail + snap detent. The channel is open at both ends (no end wall) so the
@@ -98,9 +97,9 @@ Shared by both variants:
 1-piece:
 
 - Screws directly to the frame above; plate thickness derived (`plate_t = csk_depth + screw_meat`).
-- Leg flexes forward (-Y) ~5 mm to release. **Print material is PLA**: keep root strain ≤ 1 %.
-  Leg tapers 3.5 → 2.0 mm thick (Y), 5 mm wide, with a 3 mm fillet at the root (back face);
-  currently 0.8 % strain, 5.7 N push force.
+- Leg flexes forward (-Y) ~3 mm to release (stiffened from 5 mm, 2026-11-20). **Print material is PLA**: keep root strain ≤ 1 %.
+  Leg tapers 4.9 → 2.8 mm thick (Y), 5 mm wide, with a 3 mm fillet at the root (back face);
+  currently 0.67 % strain, 9.4 N push force.
 - Foot outside edges have a slight bevel (`foot_bevel` = 0.8 mm); edges running into the leg stay square.
 
 ## Conventions

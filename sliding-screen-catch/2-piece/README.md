@@ -5,7 +5,7 @@ _Last updated 2026-11-05_
 Separate mounting plate (screwed to the frame) and catch that slides into it on a dovetail
 and clicks in with a snap detent. The channel is open at both ends, so the catch slides in
 from either side. The leg is a cantilever spring with the same design as the 1-piece variant,
-so you can also release the screen by pushing the foot **forward (−Y) about 5 mm** without
+so you can also release the screen by pushing the foot **forward (−Y) about 3 mm** without
 removing the catch. Designed for **PLA**. All paths below are relative to this folder.
 
 ## Current design
@@ -17,7 +17,7 @@ removing the catch. Designed for **PLA**. All paths below are relative to this f
 | Catch plate | 30 × 30 × 3 mm (thickness is a guess) |
 | Dovetail tongue | 14 → 18 mm wide, 4 mm tall, full 30 mm plate width, 0.2 mm clearance per side |
 | Snap detent | Two bumps on the tongue / two dimples in the mount, 11 mm either side of the screw; bumps 0.7 mm tall (0.5 mm interference after the 0.2 mm clearance) |
-| Leg | 5 wide (X) × 40.75 mm long, flush with the front edge; **tapers from 3.0 mm thick at the root to 1.6 mm at the foot** (Y, flex direction) |
+| Leg | 5 wide (X) × 40.75 mm long, flush with the front edge; **tapers from 4.2 mm thick at the root to 2.2 mm at the foot** (Y, flex direction) |
 | Leg root | 3 mm fillet on the back face (the side that is stretched when you push the foot) |
 | Foot | 5 wide × 13.6 long × 5 thick, sticks out 12 mm in front of the leg; 0.8 mm chamfer on the outside edges |
 | Foot extension | Below the foot, 7.4 mm deep: back edge straight down, front a 45° bevel starting under the front-top chamfer, down to a 2 mm long bottom (`foot_ext_bot`) |
@@ -35,11 +35,11 @@ shorter, because the dovetail joint takes up height. The 1-piece taper (3.5 → 
 strain the shorter leg to 1.06 %, over the 1 % limit for repeated flexing in PLA, so it is
 thinner here:
 
-| Leg | Root strain at 5 mm | Push force |
+| Leg | Root strain at 3 mm | Push force |
 |---|---|---|
 | 5 × 5 straight (previous 2-piece leg) | ~2 % | — |
-| 3.5 → 2.0 taper (1-piece leg, at this length) | 1.06 % | 8.8 N |
-| **3.0 → 1.6 taper (current)** | **0.9 %** | **5.3 N** (about 0.5 kg) |
+| 3.0 → 1.6 taper (previous, designed for 5 mm) | 0.52 % at 3 mm | 3.2 N |
+| **4.2 → 2.2 taper (current)** | **0.73 %** | **8.7 N** (about 0.9 kg) |
 
 `catch_common.scad` computes the strain and force the same way as the 1-piece
 (`mat_E` = 3300 MPa, a guess) and `catch_lower.scad` echoes them. Rendering **fails with an
@@ -60,7 +60,7 @@ assert** if the strain goes over `max_strain` (1 %). Change `leg_t` / `leg_t_tip
 - [x] OpenSCAD cutaway images (`catch_cutaway_A.png`, `catch_cutaway_B.png`)
 - [ ] Test print; tune `dt_clear` (fit) and `det_h` (click strength; without an end wall the
       detents are all that keep the catch from sliding out)
-- [ ] Check push force and that 5 mm of foot travel clears the screen; tune `leg_t` / `leg_t_tip`
+- [ ] Check push force and that 3 mm of foot travel clears the screen; tune `leg_t` / `leg_t_tip`
 - [x] PrusaSlicer projects `stl/*.3mf` rebuilt from the current STLs with leg/foot support
       enforcers (2026-11-06)
 - [ ] Confirm catch plate thickness (3 mm guess)

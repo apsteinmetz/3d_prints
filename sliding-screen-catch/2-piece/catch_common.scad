@@ -22,10 +22,10 @@ plate_t      = 3;    // catch plate thickness // guess - not on sketch
 
 // ---- Leg (flex spring, same design as 1-piece) ----
 leg_w        = 5;    // leg width, X (stiff direction)
-leg_t        = 3.0;  // leg thickness at the root, Y (flex direction) // guess
-leg_t_tip    = 1.6;  // leg thickness at the foot - linear taper spreads the strain along the leg // guess
+leg_t        = 4.2;  // leg thickness at the root, Y (flex direction) // guess
+leg_t_tip    = 2.2;  // leg thickness at the foot - linear taper spreads the strain along the leg // guess
 leg_fillet_r = 3;    // fillet at the leg root, back (tension) side // guess
-release_flex = 5;    // foot travel needed to release the catch
+release_flex = 3;    // foot travel needed to release the catch
 
 // ---- Material: PLA ----
 mat_E        = 3300; // MPa, PLA printed with layers along the leg // guess (typical 3000-3500)
@@ -85,7 +85,7 @@ flex_n = 200;        // integration steps
 function _c(s, i = 0) = i >= flex_n ? 0 :
     let(x = (i + 0.5) * s / flex_n)
     (leg_h - x) * (s - x) / leg_I(x) * s / flex_n + _c(s, i + 1);
-push_force   = release_flex * mat_E / _c(leg_h);              // N, to push the foot 5 mm
+push_force   = release_flex * mat_E / _c(leg_h);              // N, to push the foot release_flex mm
 function leg_defl(s) = push_force / mat_E * _c(s);            // mm, deflected shape
 flex_strain  = push_force * leg_h * (leg_t / 2) / (mat_E * leg_I(0));  // peak, at the root
 assert(flex_strain <= max_strain,

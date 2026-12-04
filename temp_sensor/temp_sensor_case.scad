@@ -48,10 +48,10 @@ post_size    = 2*screw_inset;       // square corner post footprint (inside wall
 // on the screw posts plus a ledge around the inside of the walls.
 lid_t     = 3.5;       // plate thickness (counterbore leaves 1.25 mm under head)
 lid_clr   = 0.3;       // gap between lid edge and inner wall
-ledge_w   = 1.5;       // support ledge width; 45-deg chamfer underneath (no supports)
+ledge_w   = 1.5;       // width of the ledge the lid rests on; 45-deg chamfer underneath
 
 // Lettering cut into the lid top, rotated 90 deg, one string per line.
-// Printed lid top-up, so the engraving needs no supports.
+// The lid is printed top-up.
 label_lines   = ["Firebox Heat", "Temp. Sensor"];
 label_font    = "Liberation Sans:style=Bold";
 label_size    = 8;    // nominal; the block is then scaled to fit label_margin
@@ -146,7 +146,7 @@ module case_body() {
     }
 }
 
-// Ledge ring inside the walls; its underside is a 45-degree chamfer so it prints unsupported.
+// Ledge ring inside the walls; its underside is a 45-degree chamfer.
 module lid_ledge() {
     difference() {
         at_in([0, 0], ledge_z - ledge_w - eps) cube([in_l, in_w, ledge_w + eps]);

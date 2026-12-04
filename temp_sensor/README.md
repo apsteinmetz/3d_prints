@@ -20,7 +20,7 @@ The SHT40 sensor stays outside the case; its STEMMA QT cable passes through a ho
   (8.4 mm overall, 5.6 mm head) in 2.25 mm deep straight-sided counterbores.
 - "Firebox Heat / Temp. Sensor" engraved 0.6 mm into the lid.
 
-## Printing (PLA, no supports)
+## Printing (PLA)
 
 - Case: open side up.
 - Lid: flat side down, lettering facing up.

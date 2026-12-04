@@ -7,13 +7,22 @@ The SHT40 sensor stays outside the case; its STEMMA QT cable passes through a ho
 
 ## Files
 
-- `temp_sensor_case.scad` — parametric source. Set `part` to `"case"`, `"lid"`, `"both"` or `"assembly"`.
-- `temp_sensor_case.stl` — case body.
-- `temp_sensor_lid.stl` — lid.
+- `temp_sensor_case.scad` — standard version source.
+- `temp_sensor_case_compact.scad` — compact version source (standalone; the two files share no code).
+- In either file, set `part` to `"case"`, `"lid"`, `"both"` or `"assembly"`.
+- `temp_sensor_case.stl`, `temp_sensor_lid.stl` — standard version, 74 × 69.4 × 23.5 mm.
+- `temp_sensor_case_compact.stl`, `temp_sensor_lid_compact.stl` — compact version, 82 × 46 × 26.1 mm.
+
+## Versions
+
+- **Standard:** the battery is taped to the case floor beside the Feather.
+- **Compact:** the battery is taped to the underside of the lid and hangs over the Feather,
+  so the case is only as big as the battery plus the two screw posts. It is about 18% smaller
+  by volume, a little taller, and the lettering runs along the lid instead of across it.
 
 ## Features
 
-- Battery attaches to the case floor with double-sided tape.
+- Battery attaches with double-sided tape (case floor, or lid underside in the compact version).
 - Four Feather standoffs with pilot holes for M2.5 self-tapping screws.
 - USB-C charging opening and a 7 mm sensor-cable hole.
 - Recessed, flush lid on an internal ledge, held by two screws on opposite corners

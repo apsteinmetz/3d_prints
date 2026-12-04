@@ -1,4 +1,6 @@
 // Temperature sensor case: Adafruit Feather ESP32-S2 + LP803860 2000mAh LiPo
+// The battery is taped to the case floor beside the Feather.
+// (See temp_sensor_case_compact.scad for the version with the battery on the lid.)
 // Two parts: case (box) and a recessed, flush lid, joined by two screws on opposite corners.
 // The SHT40 sensor stays outside; its STEMMA QT cable passes through a wall hole.
 //
@@ -7,7 +9,7 @@
 part = "both";
 
 /* ---------------- Components ---------------- */
-// LiPo battery LP803860: 8.0 x 38 x 60 mm (taped to the case floor)
+// LiPo battery LP803860: 8.0 x 38 x 60 mm
 batt_l = 60;
 batt_w = 38;
 batt_h = 8;
@@ -58,7 +60,7 @@ label_size    = 8;    // nominal; the block is then scaled to fit label_margin
 label_spacing = 1.4;   // line pitch as a multiple of label_size
 label_depth   = 0.6;   // engraving depth (3 layers at 0.2 mm)
 label_rot     = 90;    // degrees, counter-clockwise seen from above
-label_margin  = 6;     // clear space from the longest line to each lid edge
+label_margin  = 6;    // clear space from the longest line to each lid edge
 
 // Openings
 usb_w = 13;            // USB-C opening (room for plug overmold)
@@ -72,7 +74,7 @@ wire_hole_z = 13;      // above case bottom
 // Feather along the front wall, USB-C end against the left wall.
 fe_x = 0.5;            // PCB edge gap to left inner wall (USB-C sits at the wall)
 fe_y = 1.5;
-// Battery along the back wall, clear of the back-left screw post.
+// Battery on the floor along the back wall, clear of the back-left screw post.
 batt_x = post_size + 1;
 batt_y = fe_y + fe_w + 2.5;
 
@@ -99,7 +101,9 @@ usb_z = pcb_top_z + 1.6;                      // USB-C receptacle centre (3.2 mm
 $fn = 48;
 eps = 0.01;
 
-echo(str("Outer case: ", out_l, " x ", out_w, " x ", out_h, " mm"));
+batt_z = floor_t;                     // world z of battery bottom
+
+echo(str("Case: ", out_l, " x ", out_w, " x ", out_h, " mm"));
 
 /* ---------------- Helpers ---------------- */
 module rounded_box(l, w, h, r) {
@@ -186,7 +190,7 @@ module lid_body() {
 
 /* ---------------- Reference models (assembly view only) ---------------- */
 module battery_model()
-    %at_in([batt_x, batt_y], floor_t) cube([batt_l, batt_w, batt_h]);
+    %at_in([batt_x, batt_y], batt_z) cube([batt_l, batt_w, batt_h]);
 module feather_model()
     %at_in([fe_x, fe_y], floor_t + standoff_h) cube([fe_l, fe_w, fe_t]);
 

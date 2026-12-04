@@ -1,0 +1,7 @@
+# Build byproducts and photos with location metadata
+*.gcode
+*.log
+*.bak
+*.zip
+*.HEIC
+*.heic

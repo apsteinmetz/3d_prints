@@ -4,7 +4,8 @@
 // Two parts: case (box) and a recessed, flush lid, joined by two screws on opposite corners.
 // The SHT40 sensor stays outside; its STEMMA QT cable passes through a wall hole.
 //
-// Units: mm.  Set `part` to "case", "lid", "both" (print layout) or "assembly".
+// Units: mm.  Default `part = "both"` puts case and lid side by side (the .stl print layout);
+// set it to "case", "lid" or "assembly" for one part or the assembled view.
 
 part = "both";
 

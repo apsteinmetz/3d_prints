@@ -9,9 +9,12 @@ The SHT40 sensor stays outside the case; its STEMMA QT cable passes through a ho
 
 - `temp_sensor_case.scad` — standard version source.
 - `temp_sensor_case_compact.scad` — compact version source (standalone; the two files share no code).
-- In either file, set `part` to `"case"`, `"lid"`, `"both"` or `"assembly"`.
-- `temp_sensor_case.stl`, `temp_sensor_lid.stl` — standard version, 74 × 69.4 × 23.5 mm.
-- `temp_sensor_case_compact.stl`, `temp_sensor_lid_compact.stl` — compact version, 82 × 46 × 26.1 mm.
+- Each file draws the case and lid side by side by default (`part = "both"`); set `part` to
+  `"case"`, `"lid"` or `"assembly"` for a single part or the assembled view.
+- `temp_sensor_case.stl` — standard version, case and lid together on one plate
+  (case 74 × 69.4 × 23.5 mm).
+- `temp_sensor_case_compact.stl` — compact version, case and lid together on one plate
+  (case 82 × 46 × 26.1 mm).
 
 ## Versions
 

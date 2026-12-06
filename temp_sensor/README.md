@@ -57,3 +57,22 @@ The SHT40 sensor stays outside the case; its STEMMA QT cable passes through a ho
 - Case: open side up.
 - Lid: standard version flat side down, lettering up. Compact version lettering side down, tabs up
   (the STL is already laid out that way).
+
+## Sensor mount
+
+`sensor_mount.scad` — two-piece toolless mount, derived from the 2-piece
+[sliding screen catch](../sliding-screen-catch/2-piece) with the catch's leg and foot removed, so the
+base's underside is one flat face for the sensor.
+
+- **mount** — screws to the surface with one countersunk screw (beveled flat head, 3/8 in / 9.525 mm
+  across the top, 82°). Dovetail channel open at both ends.
+- **base** — flat 25 × 30 mm plate with a dovetail tongue; slides in from either end until both detents click.
+
+Assembled thickness ≈ 9.6 mm (base 2 mm plate + 3 mm tongue; mount 7.6 mm, of which the countersink is 3.2 mm).
+All dimensions are parameters at the top of the file. Set `part` to `"print"` (`copies` sets, default 2),
+`"base"`, `"mount"` or `"assembly"`.
+
+- `sensor_mount_print.stl` — 2 sets (base + mount each) on one plate.
+- `sensor_mount_base.stl`, `sensor_mount_mount.stl` — one part each, in print orientation.
+
+Print in PLA: base smooth face down, mount mounting face down; no supports.

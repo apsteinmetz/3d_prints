@@ -13,7 +13,7 @@ Each folder is a separate project.
 | [`phone_cases`](phone_cases) | iPhone 15 and iPhone 17 cases |
 | [`Rigan`](Rigan) | 200 mm sculptural column with a stone-textured surface |
 | [`sliding-screen-catch`](sliding-screen-catch) | Catch for a sliding screen door, with a toolless dovetail mount |
-| [`temp_sensor`](temp_sensor) | Case for an Adafruit Feather ESP32-S2 temperature sensor and LiPo battery |
+| [`temp_sensor`](temp_sensor) | Case for an Adafruit Feather ESP32-S2 temperature sensor and LiPo battery, plus a two-piece sensor mount |
 | [`tire chuck`](<tire chuck>) | Handle for a tire chuck |
 
 ## Third-party designs

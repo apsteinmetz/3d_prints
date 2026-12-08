@@ -17,7 +17,7 @@
 // `copies` repeats "both", "case" or "lid" on the plate in a grid `columns` wide
 // (e.g. openscad -D copies=4 -D columns=2 ...). The assembly view is always one copy.
 
-part = "both";
+part = "both";           // "case" "lid" or "both"
 copies  = 1;           // number of items (case+lid sets, cases or lids) on the plate
 columns = 1;           // items per row along X; rows go along +Y
 plate_gap = 10;        // space between parts on the plate
@@ -40,7 +40,7 @@ fe_hole_inset = (fe_l - fe_hole_dx) / 2;   // 2.54 mm
 wall   = 2;
 floor_t = 2;
 // Interior height is built up from the stack under the lid
-pcb_clear = 6.5;       // PCB top to battery bottom (connectors, STEMMA QT plug)
+pcb_clear = 7.5;       // PCB top to battery bottom (connectors, STEMMA QT plug)
 tape_t    = 0.5;       // double-sided tape under the lid
 corner_r = 3;          // outer vertical edge radius
 clr    = 0.5;          // general clearance
@@ -65,13 +65,13 @@ clip_hook_w = 3;       // hook length along the arm
 clip_zclr   = 0.1;     // hook underside above PCB top
 slot_gap    = 0.5;     // floor slot clearance around the free arm
 
-// Corner posts on opposite corners (formerly the lid screw posts): they support the lid
-// and set the space at each end of the battery where the lid tabs hang.
-post_size    = 8.5;    // square corner post footprint (inside walls)
+// Space inside each end wall beyond the battery, where the lid tabs hang
+// (formerly taken by corner posts, now removed; kept to hold the case size).
+end_space    = 8.5;
 
 // Lid
 // The lid is recessed: it drops inside the walls, flush with the rim, and rests
-// on the corner posts plus a ledge around the inside of the walls.
+// on a ledge around the inside of the walls.
 lid_t     = 3.5;       // plate thickness
 lid_clr   = 0.3;       // gap between lid edge and inner wall
 ledge_w   = 1.5;       // width of the ledge the lid rests on; 45-deg chamfer underneath
@@ -80,12 +80,12 @@ ledge_w   = 1.5;       // width of the ledge the lid rests on; 45-deg chamfer un
 // there). Its hook clicks into a window through the wall. To open, push a small screwdriver up
 // into the window under the hook: the sloped hook face cams the tab inward and lifts that end.
 tab_len   = 14;        // tab length below the lid underside
-tab_t     = 1.2;       // tab thickness
+tab_t     = 2;       // tab thickness
 tab_w     = 6;         // tab width along the wall
 tab_hook  = 0.8;       // hook depth into the window
 tab_lead  = 2;         // hook height: 0.5 mm flat tip + sloped lead-in below it
 tab_play  = 0.1;       // window top above the hook's catch face
-// Left tab centre along the end wall (interior y): between the Feather and the back-left post,
+// Left tab centre along the end wall (interior y): between the Feather and the back wall,
 // clear of the USB-C plug and battery connector. The right tab is point-symmetric to it.
 tab_y     = 29.8;
 
@@ -128,21 +128,18 @@ vent_x   = 25.9;       // centre of the middle slot from the inner USB-C wall (F
 // Feather along the front wall, USB-C end against the left wall.
 fe_x = 0.5;            // PCB edge gap to left inner wall (USB-C sits at the wall)
 fe_y = 3;              // room for the front clips to flex toward the wall
-// Battery on the lid underside, between the two corner posts and inside the lid ledge.
-batt_x = post_size + clr;
+// Battery on the lid underside, centred along the length and inside the lid ledge.
+batt_x = end_space + clr;
 batt_y = ledge_w + clr;
 
-in_l = batt_l + 2*(post_size + clr);
+in_l = batt_l + 2*(end_space + clr);
 in_w = batt_w + 2*(ledge_w + clr);
 inner_h = standoff_h + fe_t + pcb_clear + batt_h + tape_t;
 
 out_l = in_l + 2*wall;
 out_w = in_w + 2*wall;
 out_h = floor_t + inner_h + lid_t;   // top rim; lid top is flush with it
-ledge_z = out_h - lid_t;              // top of ledge/posts = underside of lid
-
-// Corner posts on opposite corners: front-right and back-left (interior coords)
-post_corners = [[in_l - post_size, 0], [0, in_w - post_size]];
+ledge_z = out_h - lid_t;              // top of ledge = underside of lid
 
 // Feather mounting holes (interior coords)
 fe_holes = [for (i = [0,1], j = [0,1])
@@ -181,9 +178,6 @@ module case_body() {
                 rounded_box(out_l, out_w, out_h, corner_r);
                 at_in([0, 0], floor_t) cube([in_l, in_w, out_h]);
             }
-            // corner posts
-            for (c = post_corners)
-                at_in(c, floor_t - eps) cube([post_size, post_size, ledge_z - floor_t + eps]);
             lid_ledge();
             // Feather standoffs with locating pegs
             for (h = fe_holes) at_in(h, floor_t - eps) {

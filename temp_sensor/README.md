@@ -14,12 +14,12 @@ The SHT40 sensor stays outside the case; its STEMMA QT cable passes through a ho
   (default 1), with `plate_gap` (10 mm) between parts. For example,
   `openscad -D copies=4 -D columns=2 -o plate.stl temp_sensor_case_compact.scad`.
 - `temp_sensor_case_compact.stl` — 2 case + lid sets on one plate
-  (`-D copies=2`; plate about 184 × 102 mm, case 82 × 46 × 26.1 mm).
+  (`-D copies=2`; plate about 184 × 102 mm, case 82 × 46 × 27.1 mm).
 
 ## Design
 
 The battery is taped to the underside of the lid and hangs over the Feather, so the case is only
-as big as the battery plus two corner posts. It has no screws: the Feather and the lid both snap
+as big as the battery plus room at each end for the lid tabs. It has no screws: the Feather and the lid both snap
 in. It is meant to stand on its USB-C end (the **bottom**). The long walls are the sides, and the
 lettering reads upright with the USB-C end down.
 

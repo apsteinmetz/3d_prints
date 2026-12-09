@@ -12,6 +12,9 @@
 // No end wall: the detents alone locate the catch along X.
 //
 // Print: frame face (top) down on the bed, channel facing up.
+// catch_mount() is in installed coordinates (used by the assembly and the
+// print plates); this file renders catch_mount_print(): flipped 180 deg about
+// X, frame face on the bed at z = 0, centred on the origin in X and Y.
 // ============================================================
 
 include <catch_common.scad>
@@ -54,4 +57,9 @@ module catch_mount() {
     }
 }
 
-catch_mount();
+// Print orientation: frame face down at z = 0, channel facing up.
+module catch_mount_print() {
+    translate([0, 0, plate_top_z + mount_t]) rotate([180, 0, 0]) catch_mount();
+}
+
+catch_mount_print();

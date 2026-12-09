@@ -30,7 +30,9 @@ the variants share no code, so change both when a shared dimension changes.
   `leg_back_extra()`) with its values in `catch_common.scad`, and the B files were deleted. The user's last B
   edits (foot 18 mm, front thickening 3 mm) were carried over; the merged part matched their exported B STL.
 - `catch_mount.scad` — mounting plate: dovetail channel open at both ends, countersunk screw hole,
-  two detent dimples.
+  two detent dimples. Renders in print orientation (`catch_mount_print()`: flipped, frame face on
+  the bed at z = 0, centred in X/Y, 2026-12-08); `catch_mount()` stays in installed coordinates for the
+  assembly and print plates.
 - `catch_assembly.scad` — both parts in installed position (`explode` param to separate).
 - `catch_print_plate.scad` — both parts in print orientation → `stl/catch_print_plate.stl`. The mount
   is nested under the catch's leg (as on the multi plate), front edge flush with the thickened leg front

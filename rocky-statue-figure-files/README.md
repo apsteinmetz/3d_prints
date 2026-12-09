@@ -18,8 +18,11 @@ the files in `statue_unsupported/` listed below are.
   Volume unchanged.
 - Only three legs reach the bed, and only one tip touches z = 0. A 3 mm disc base (4.5 mm at 150 %),
   centred on those three feet, with the feet sunk 1.5 mm into it, gives the figure a solid footprint.
+- "Amaze Amaze Amaze" in raised letters (7.5 mm, 0.9 mm high at 150 %) curves along the front edge
+  of the base, under the waving and forward legs.
 
 ## Printing
 
 PLA, base down. Needs supports under the body and the raised and forward legs (PrusaSlicer
-organic supports, build plate only). 0.1–0.15 mm layers.
+organic supports, "everywhere": most overhangs are above the base, which "build plate only" would
+skip). 0.1–0.15 mm layers.

@@ -11,6 +11,7 @@ Each folder is a separate project.
 | [`lutron_switch`](lutron_switch) | Snap-in switch plate for a Lutron switch |
 | [`PCI HDMI Pass-through`](<PCI HDMI Pass-through>) | Dual HDMI pass-through bracket for a PCI slot |
 | [`phone_cases`](phone_cases) | iPhone 15 and iPhone 17 cases |
+| [`prusa cam mount`](<prusa cam mount>) | Flat base with vertical slots holding a 25.2 × 25 mm camera PCB upright |
 | [`Rigan`](Rigan) | 200 mm sculptural column with a stone-textured surface |
 | [`rocky-statue-figure-files`](rocky-statue-figure-files) | Third-party Rocky statue, repaired and put on a base for PLA at 150 % |
 | [`sliding-screen-catch`](sliding-screen-catch) | Catch for a sliding screen door, with a toolless dovetail mount |
